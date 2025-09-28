@@ -2,39 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* ArogyaAI Health Chatbot Design System - WhatsApp inspired with health focus
+All colors MUST be HSL for proper theming.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* WhatsApp-inspired neutral backgrounds */
+    --background: 210 20% 98%;
+    --foreground: 210 10% 23%;
 
+    /* Chat interface colors */
+    --chat-background: 210 25% 95%;
+    --chat-user-bubble: 158 64% 52%;
+    --chat-bot-bubble: 0 0% 100%;
+    --chat-user-text: 0 0% 100%;
+    --chat-bot-text: 210 10% 23%;
+
+    /* Health-focused accent colors */
+    --health-primary: 158 64% 52%;
+    --health-secondary: 200 95% 45%;
+    --health-warning: 25 95% 53%;
+    --health-danger: 0 84% 60%;
+
+    /* Card and surface colors */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 210 10% 23%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 210 10% 23%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary theme (health green) */
+    --primary: 158 64% 52%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary neutral */
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 210 10% 23%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted states */
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 10% 64%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Accent */
+    --accent: 200 95% 45%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Status colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Borders and inputs */
+    --border: 210 20% 90%;
+    --input: 210 20% 96%;
+    --ring: 158 64% 52%;
 
     --radius: 0.5rem;
 
@@ -56,33 +77,45 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Dark mode for better battery life in rural areas */
+    --background: 210 25% 8%;
+    --foreground: 210 20% 95%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --chat-background: 210 25% 12%;
+    --chat-user-bubble: 158 64% 48%;
+    --chat-bot-bubble: 210 25% 15%;
+    --chat-user-text: 0 0% 100%;
+    --chat-bot-text: 210 20% 95%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --health-primary: 158 64% 52%;
+    --health-secondary: 200 95% 50%;
+    --health-warning: 25 95% 60%;
+    --health-danger: 0 84% 70%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --card: 210 25% 12%;
+    --card-foreground: 210 20% 95%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --popover: 210 25% 12%;
+    --popover-foreground: 210 20% 95%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --primary: 158 64% 52%;
+    --primary-foreground: 0 0% 100%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --secondary: 210 25% 15%;
+    --secondary-foreground: 210 20% 95%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --muted: 210 25% 15%;
+    --muted-foreground: 210 10% 70%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --accent: 200 95% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 70%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 25% 20%;
+    --input: 210 25% 15%;
+    --ring: 158 64% 52%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -100,6 +133,56 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
   }
+
+  /* Custom chat animations */
+  .chat-bubble-enter {
+    animation: bubbleSlideIn 0.3s ease-out;
+  }
+
+  .typing-indicator {
+    animation: pulse 1.5s infinite;
+  }
+
+  /* Smooth scroll for chat */
+  .chat-container {
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes bubbleSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Chat bubble styles */
+.chat-user-bubble {
+  background: hsl(var(--chat-user-bubble));
+  color: hsl(var(--chat-user-text));
+}
+
+.chat-bot-bubble {
+  background: hsl(var(--chat-bot-bubble));
+  color: hsl(var(--chat-bot-text));
+  border: 1px solid hsl(var(--border));
+}
+
+/* Health status indicators */
+.health-safe {
+  color: hsl(var(--health-primary));
+}
+
+.health-warning {
+  color: hsl(var(--health-warning));
+}
+
+.health-danger {
+  color: hsl(var(--health-danger));
 }

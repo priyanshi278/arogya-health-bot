@@ -19,6 +19,20 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        
+        /* Chat-specific colors */
+        "chat-bg": "hsl(var(--chat-background))",
+        "chat-user-bubble": "hsl(var(--chat-user-bubble))",
+        "chat-bot-bubble": "hsl(var(--chat-bot-bubble))",
+        "chat-user-text": "hsl(var(--chat-user-text))",
+        "chat-bot-text": "hsl(var(--chat-bot-text))",
+        
+        /* Health status colors */
+        "health-primary": "hsl(var(--health-primary))",
+        "health-secondary": "hsl(var(--health-secondary))",
+        "health-warning": "hsl(var(--health-warning))",
+        "health-danger": "hsl(var(--health-danger))",
+        
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
