@@ -10,14 +10,14 @@ interface ChatHeaderProps {
 
 export const ChatHeader = ({ currentLanguage, onLanguageToggle }: ChatHeaderProps) => {
   return (
-    <div className="bg-health-primary text-white p-4 flex items-center justify-between shadow-lg">
+    <div className="bg-health-primary text-black p-4 flex items-center justify-between shadow-lg">
       <div className="flex items-center space-x-3">
         <div className="p-2 bg-white/20 rounded-full">
           <Stethoscope className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="font-bold text-lg">ArogyaAI</h1>
-          <p className="text-sm opacity-90">Health Awareness Assistant</p>
+          <h1 className="font-bold text-lg  text-black">ArogyaAI</h1>
+          <p className="text-sm opacity-90  text-black">Health Awareness Assistant</p>
         </div>
       </div>
       
@@ -26,7 +26,7 @@ export const ChatHeader = ({ currentLanguage, onLanguageToggle }: ChatHeaderProp
         size="sm"
         onClick={onLanguageToggle}
         className={cn(
-          "text-white hover:bg-white/20 flex items-center space-x-2",
+          "text-black hover:bg-white/20 flex items-center space-x-2",
           "border border-white/30"
         )}
       >

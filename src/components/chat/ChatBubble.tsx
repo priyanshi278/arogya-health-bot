@@ -44,7 +44,7 @@ export const ChatBubble = ({ message, isUser, timestamp, isTyping = false }: Cha
       </div>
       {isUser && (
         <div className="flex-shrink-0 w-8 h-8 bg-chat-user-bg rounded-full flex items-center justify-center mb-1">
-          <User size={16} className="text-chat-user-text" />
+          <User size={16} className="text-black" />
         </div>
       )}
     </div>
