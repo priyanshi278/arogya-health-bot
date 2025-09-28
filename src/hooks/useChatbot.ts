@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
-import { Language, translate, detectIntent, translateArray } from "@/services/languageService";
-import { getHealthDataByPincode, OutbreakAlert, VaccineSchedule } from "@/data/healthData";
+import { Language, translate, detectIntent, translateArray, translatePreventiveMeasure } from "@/services/languageService";
+import { getHealthDataByPincode, OutbreakAlert, VaccineSchedule, EmergencyNumber } from "@/data/healthData";
 
 export interface ChatMessage {
   id: string;
@@ -50,7 +50,8 @@ export const useChatbot = (language: Language) => {
     response += `${translate('preventiveMeasuresTitle', lang)}\n`;
     
     alert.preventiveMeasures.forEach((measure, index) => {
-      response += `${index + 1}. ${measure}\n`;
+      const translatedMeasure = translatePreventiveMeasure(measure, lang);
+      response += `${index + 1}. ${translatedMeasure}\n`;
     });
     
     return response;
@@ -62,6 +63,14 @@ export const useChatbot = (language: Language) => {
     response += `${translate('date', lang)}: ${vaccine.dueDate}\n`;
     response += `${translate('location', lang)}: ${vaccine.location}\n`;
     response += `${vaccine.description}\n\n`;
+    
+    return response;
+  }, []);
+
+  const formatEmergencyNumber = useCallback((emergency: EmergencyNumber, lang: Language): string => {
+    let response = `📞 **${emergency.name}**\n`;
+    response += `Number: ${emergency.number}\n`;
+    response += `${emergency.description}\n\n`;
     
     return response;
   }, []);
@@ -112,10 +121,22 @@ export const useChatbot = (language: Language) => {
         addBotMessageWithDelay(response);
         break;
         
+      case 'emergency':
+        if (healthData.emergencyNumbers.length > 0) {
+          let response = translate('emergencyNumbersTitle', lang) + '\n\n';
+          healthData.emergencyNumbers.forEach(emergency => {
+            response += formatEmergencyNumber(emergency, lang);
+          });
+          addBotMessageWithDelay(response);
+        } else {
+          addBotMessageWithDelay(translate('noEmergencyNumbers', lang));
+        }
+        break;
+        
       default:
         addBotMessageWithDelay(translate('didNotUnderstand', lang));
     }
-  }, [userProfile.pincode, addBotMessageWithDelay, formatOutbreakAlert, formatVaccineSchedule]);
+  }, [userProfile.pincode, addBotMessageWithDelay, formatOutbreakAlert, formatVaccineSchedule, formatEmergencyNumber]);
 
   const processMessage = useCallback((message: string) => {
     addMessage(message, true);
@@ -167,14 +188,24 @@ export const useChatbot = (language: Language) => {
         let completeMessage = translate('profileComplete', language) + '\n\n';
         completeMessage += translate('optionOutbreakAlerts', language) + '\n';
         completeMessage += translate('optionVaccineSchedule', language) + '\n';
-        completeMessage += translate('optionHealthTips', language);
+        completeMessage += translate('optionHealthTips', language) + '\n';
+        completeMessage += translate('optionEmergencyNumbers', language);
         
         addBotMessageWithDelay(completeMessage);
         break;
 
       case 'complete':
         const queryIntent = detectIntent(message);
-        handleHealthQuery(queryIntent, language);
+        if (queryIntent === 'continue') {
+          let continueMessage = translate('chooseOption', language) + '\n\n';
+          continueMessage += translate('optionOutbreakAlerts', language) + '\n';
+          continueMessage += translate('optionVaccineSchedule', language) + '\n';
+          continueMessage += translate('optionHealthTips', language) + '\n';
+          continueMessage += translate('optionEmergencyNumbers', language);
+          addBotMessageWithDelay(continueMessage);
+        } else {
+          handleHealthQuery(queryIntent, language);
+        }
         break;
     }
   }, [conversationState, language, addMessage, addBotMessageWithDelay, handleHealthQuery]);

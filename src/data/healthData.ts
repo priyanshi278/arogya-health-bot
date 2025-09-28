@@ -18,11 +18,18 @@ export interface VaccineSchedule {
   description: string;
 }
 
+export interface EmergencyNumber {
+  name: string;
+  number: string;
+  description: string;
+}
+
 export interface PincodeHealthData {
   pincode: string;
   areaName: string;
   outbreakAlerts: OutbreakAlert[];
   vaccineSchedules: VaccineSchedule[];
+  emergencyNumbers: EmergencyNumber[];
   generalHealthTips: string[];
 }
 
@@ -63,6 +70,28 @@ export const healthDataByPincode: Record<string, PincodeHealthData> = {
         dueDate: '2024-01-20',
         location: 'Government Hospital, Connaught Place',
         description: 'Hepatitis B vaccination for newborns'
+      }
+    ],
+    emergencyNumbers: [
+      {
+        name: 'Ambulance',
+        number: '108',
+        description: '24/7 Emergency ambulance service'
+      },
+      {
+        name: 'Police',
+        number: '100',
+        description: 'Delhi Police emergency helpline'
+      },
+      {
+        name: 'Fire Brigade',
+        number: '101',
+        description: 'Delhi Fire Services'
+      },
+      {
+        name: 'Health Helpline',
+        number: '104',
+        description: 'Health emergency and information'
       }
     ],
     generalHealthTips: [
@@ -111,6 +140,28 @@ export const healthDataByPincode: Record<string, PincodeHealthData> = {
         description: 'Pulse Polio vaccination drive for children'
       }
     ],
+    emergencyNumbers: [
+      {
+        name: 'Ambulance',
+        number: '108',
+        description: '24/7 Emergency ambulance service'
+      },
+      {
+        name: 'Police',
+        number: '100',
+        description: 'UP Police emergency helpline'
+      },
+      {
+        name: 'Fire Brigade',
+        number: '101',
+        description: 'UP Fire Services'
+      },
+      {
+        name: 'COVID Helpline',
+        number: '104',
+        description: 'COVID-19 information and support'
+      }
+    ],
     generalHealthTips: [
       'Boost immunity with nutritious food',
       'Practice respiratory hygiene',
@@ -149,6 +200,28 @@ export const healthDataByPincode: Record<string, PincodeHealthData> = {
         description: 'Annual influenza vaccination for senior citizens'
       }
     ],
+    emergencyNumbers: [
+      {
+        name: 'Ambulance',
+        number: '108',
+        description: '24/7 Emergency ambulance service'
+      },
+      {
+        name: 'Police',
+        number: '100',
+        description: 'Mumbai Police emergency helpline'
+      },
+      {
+        name: 'Fire Brigade',
+        number: '101',
+        description: 'Mumbai Fire Brigade'
+      },
+      {
+        name: 'Disaster Management',
+        number: '108',
+        description: 'Natural disaster emergency response'
+      }
+    ],
     generalHealthTips: [
       'Stay hydrated in humid weather',
       'Maintain clean environment',
@@ -169,6 +242,28 @@ export const healthDataByPincode: Record<string, PincodeHealthData> = {
         dueDate: '2024-01-28',
         location: 'Government General Hospital, Chennai',
         description: 'Typhoid vaccination drive for residents'
+      }
+    ],
+    emergencyNumbers: [
+      {
+        name: 'Ambulance',
+        number: '108',
+        description: '24/7 Emergency ambulance service'
+      },
+      {
+        name: 'Police',
+        number: '100',
+        description: 'Tamil Nadu Police emergency helpline'
+      },
+      {
+        name: 'Fire Brigade',
+        number: '101',
+        description: 'Chennai Fire Services'
+      },
+      {
+        name: 'Women Helpline',
+        number: '181',
+        description: 'Women in distress helpline'
       }
     ],
     generalHealthTips: [

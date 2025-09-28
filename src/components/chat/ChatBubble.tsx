@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Bot, User } from "lucide-react";
 
 interface ChatBubbleProps {
   message: string;
@@ -10,9 +11,14 @@ interface ChatBubbleProps {
 export const ChatBubble = ({ message, isUser, timestamp, isTyping = false }: ChatBubbleProps) => {
   return (
     <div className={cn(
-      "flex w-full mb-4 chat-bubble-enter",
+      "flex w-full mb-4 chat-bubble-enter items-end gap-2",
       isUser ? "justify-end" : "justify-start"
     )}>
+      {!isUser && (
+        <div className="flex-shrink-0 w-8 h-8 bg-chat-bot-bg rounded-full flex items-center justify-center mb-1">
+          <Bot size={16} className="text-chat-bot-text" />
+        </div>
+      )}
       <div className={cn(
         "max-w-[80%] px-4 py-3 rounded-2xl shadow-sm relative",
         isUser ? "chat-user-bubble rounded-br-md" : "chat-bot-bubble rounded-bl-md",
@@ -36,6 +42,11 @@ export const ChatBubble = ({ message, isUser, timestamp, isTyping = false }: Cha
           </>
         )}
       </div>
+      {isUser && (
+        <div className="flex-shrink-0 w-8 h-8 bg-chat-user-bg rounded-full flex items-center justify-center mb-1">
+          <User size={16} className="text-chat-user-text" />
+        </div>
+      )}
     </div>
   );
 };
